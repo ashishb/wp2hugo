@@ -27,6 +27,7 @@ func getMarkdownConverter() *md.Converter {
 	// Note: tables without a header row get an empty header row, since Markdown tables require one.
 	converter.Use(plugin.Table())
 	converter.Use(escapePipesInTableCellCode())
+	converter.Use(convertDetailsToShortcode())
 	// Rules for the same tag are tried in reverse order of registration, so this fallback must be registered first
 	converter.Use(keepOtherIframesAsHTML())
 	converter.Use(getYouTubeForHugoConverter())
